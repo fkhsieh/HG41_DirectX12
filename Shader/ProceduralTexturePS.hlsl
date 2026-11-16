@@ -20,12 +20,12 @@ PS_OUTPUT_GEOMETRY main(PS_INPUT input)
     //float noise = perlinNoise2(input.TexCoord * 10.0) * 0.5 + 0.5;
     //output.Color.rgb = noise;
 
-    float noise = fbm2(input.TexCoord * 10.0, 5) * 0.5 + 0.5;
+   // float noise = fbm2(input.TexCoord * 10.0, 5) * 0.5 + 0.5;
 
     //ñÿñ⁄    
-    float wood = sin(noise * 1000.0) * 0.5 + 0.5;
-    output.Color.rgb = lerp(float3(0.2, 0.1, 0.0)
-    , float3(0.8, 0.6, 0.5), wood);
+    //float wood = sin(noise * 1000.0) * 0.5 + 0.5;
+    //output.Color.rgb = lerp(float3(0.2, 0.1, 0.0)
+    //, float3(0.8, 0.6, 0.5), wood);
     
     //âä
     
@@ -38,8 +38,27 @@ PS_OUTPUT_GEOMETRY main(PS_INPUT input)
     
     
     //â_3D
+    float noise = fbm3(input.LocalPosition.xyz * 1.0, 8) * 5.0 + 0.5;
+    float cloud = saturate(noise);
+    output.Color.rgb = lerp(float3(0.2, 0.2, 1.0),
+                            float3(1.0, 1.0, 1.0), cloud);
     
     //ëÂóùêŒ
+//    float3 p = input.LocalPosition.xyz;
+
+//    float noise = fbm3(p * 1.5f, 6);
+
+//    float detail = perlinNoise3(p * 5.0f);
+
+//    float marble = sin(p.x * 6.0f +
+//    noise * 14.0f +detail * 2.0f) * 0.5f + 0.5f;
+
+//    marble = smoothstep(0.25f,0.85f, marble);
+
+//    output.Color.rgb = lerp(
+//    float3(0.15f, 0.17f, 0.2f),
+//    float3(0.9f, 0.9f, 0.85f),
+//    marble);
     
     //float voronoi = voronoi2(input.TexCoord * 5.0);
     //output.Color.rgb = voronoi;

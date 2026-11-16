@@ -7,13 +7,13 @@ TestObject::TestObject()
 {
 	RenderManager* renderManager = RenderManager::GetInstance();
 
-	m_Model.Load("Asset\\branch.obj");
+	m_Model.Load("Asset\\torus.obj");
 
 	m_TextureNormal = renderManager->LoadTexture("Asset\\field004 2.dds");
 	m_TextureARM = renderManager->LoadTexture("Asset\\field004 2.dds");
 
-	m_Position = { 0.0f, 0.0f, 0.0f };
-	m_Rotation = { 0.0f, 0.0f, 0.0f };
+	m_Position = { 0.0f, 2.0f, 0.0f };
+	m_Rotation = { 0.0f, 2.0f, 0.0f };
 	m_Scale = { 1.0f, 1.0f, 1.0f };
 
 }
