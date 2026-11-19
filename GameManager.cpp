@@ -51,7 +51,7 @@ void GameManager::Draw()
 
 	m_Sky.Draw();
 	m_Field.Draw();
-	m_TestObject.Draw();
+	m_TestObject.DrawShadow();
 
 
 	m_RenderManger.DrawBegin();

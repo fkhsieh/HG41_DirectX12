@@ -62,6 +62,10 @@ PS_OUTPUT_GEOMETRY main(PS_INPUT input)
     
     //float voronoi = voronoi2(input.TexCoord * 5.0);
     //output.Color.rgb = voronoi;
+    //
+    
+    
+    
     
     output.Color.a = 1.0f;
     

@@ -14,12 +14,13 @@ private:
 
 	std::unique_ptr<TEXTURE>		m_TextureNormal;
 	std::unique_ptr<TEXTURE>		m_TextureARM;
-
+	void SetWorldMatrix();
 public:
 
 	TestObject();
 
 	void Update();
 	void Draw();
+	void DrawShadow();
 };
 

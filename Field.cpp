@@ -95,14 +95,14 @@ void Field::Draw()
 	//トポロジ設定
 	renderManager->GetGraphicsCommandList()->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP);
 
-	//パイプライン設定
-	renderManager->SetPipelineState("ProceduralTexture");
+	////パイプライン設定
+	//renderManager->SetPipelineState("ProceduralTexture");
 
 	//描画
 	renderManager->GetGraphicsCommandList()->DrawInstanced(4, 1, 0, 0);
 	
-	//パイプライン設定
-	renderManager->SetPipelineState("Geometry");
+	////パイプライン設定
+	//renderManager->SetPipelineState("Geometry");
 
 
 }
