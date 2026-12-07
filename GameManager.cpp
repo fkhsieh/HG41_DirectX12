@@ -62,6 +62,8 @@ void GameManager::Draw()
 	m_Sky.Draw();
 	m_Field.Draw();
 	m_TestObject.Draw();
+	m_MeshField.Draw();
+
 	//m_Tree.Draw();
 
 	m_RenderManger.DrawEnd();

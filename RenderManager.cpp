@@ -594,6 +594,21 @@ void RenderManager::Init()
 				RTVFormats, _countof(RTVFormats));
 	}
 
+	//フィールドシャドウパイプライン
+	{
+		DXGI_FORMAT RTVFormats[] =
+		{
+			DXGI_FORMAT_R32_FLOAT
+		};
+		m_PipelineState["FieldShadow"] =
+			CreatePipeline(
+				"Shader\\FieldShadowVS.cso",
+				"Shader\\ShadowPS.cso",
+				RTVFormats, _countof(RTVFormats));
+	}
+
+
+
 	//ジオメトリパイプライン
 	{
 		DXGI_FORMAT RTVFormats[] =

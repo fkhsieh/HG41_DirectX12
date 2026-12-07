@@ -9,6 +9,7 @@
 #include "Sky.h"
 #include "Light.h"
 #include "Tree.h"
+#include "MeshField.h"
 
 class GameManager
 {
@@ -26,7 +27,7 @@ private:
 	Polygon2D			m_Polygon2D;
 
 	Tree				m_Tree;
-
+	MeshField			m_MeshField;
 public:
 	static GameManager* GetInstance() { return m_Instance; }
 

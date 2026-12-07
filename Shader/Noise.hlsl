@@ -74,20 +74,22 @@ float perlinNoise3(in float3 vec)
 }
 
 
-float fbm2(in float2 vec, int octaves)
+//フラクタルパーリンノイズ
+float fbm2(in float2 vec, in int octave, in float2 offset = 0.0)
 {
     float value = 0.0;
     float amplitude = 0.5;
-    
-    for (int i = 0; i < octaves; i++)
+
+    for (int i = 0; i < octave; i++)
     {
-        value += amplitude * perlinNoise2(vec);
+        value += amplitude * perlinNoise2(vec + offset);
         vec *= 2.0;
         amplitude *= 0.5;
     }
-    
+
     return value;
 }
+
 
 float fbm3(in float3 vec, int octaves)
 {
@@ -129,4 +131,17 @@ float voronoi2(in float2 vec)
     }
     
     return value;
+}
+
+
+
+float GetHeight(in float2 vec, in int octave)
+{
+    return fbm2(vec * 0.001, octave) * 1000.0;
+}
+
+
+float GetWaterHeight(in float2 vec, in int octave, in float2 offset)
+{
+    return fbm2(vec * 0.01, octave, offset) * 100.0;
 }

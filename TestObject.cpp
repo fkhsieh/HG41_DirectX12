@@ -2,6 +2,7 @@
 #include "Main.h"
 #include "RenderManager.h"
 #include "TestObject.h"
+#include "MeshField.h"
 
 TestObject::TestObject()
 {
@@ -96,6 +97,7 @@ void TestObject::SetWorldMatrix()
 		RenderManager::CONSTANT_TYPE::OBJECT,
 		&constant, sizeof(constant));
 }
+
 
 void TestObject::DrawShadow()
 {

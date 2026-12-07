@@ -14,7 +14,7 @@ float CalculateShadowPCF(float4 worldPosition, float3 worldNormal)
     shadowPos.xy /= shadowPos.w;
 
     // シャドウマップ生成時の深度変換に合わせる
-    shadowPos.z /= 10.0f;
+    shadowPos.z /= 1.0f;
 
     float2 shadowTexCoord;
     shadowTexCoord.x = shadowPos.x * 0.5f + 0.5f;
