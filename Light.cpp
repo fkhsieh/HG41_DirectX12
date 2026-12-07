@@ -11,7 +11,8 @@ Light::Light()
 
 void Light::Update()
 {
-	m_Time += 1.0f / 60.0f;
+	if (!RenderManager::GetInstance()->GetSceneSettings().PauseWater)
+        m_Time += 1.0f / 60.0f;
 }
 
 void Light::Draw()
@@ -57,7 +58,7 @@ void Light::Draw()
 
 	//ライト設定
 	{
-		ENV_CONSTANT constant;
+		ENV_CONSTANT constant{};
 
 		constant.LightDirection.x = m_Position.x - m_Target.x;
 		constant.LightDirection.y = m_Position.y - m_Target.y;
@@ -69,7 +70,20 @@ void Light::Draw()
 		XMStoreFloat4x4(&constant.LightView, XMMatrixTranspose(view));
 		XMStoreFloat4x4(&constant.LightProjection, XMMatrixTranspose(projection));
 
-		constant.Time = m_Time;
+		const SCENE_SETTINGS& settings = renderManager->GetSceneSettings();
+        constant.Time = m_Time;
+        constant.TerrainFrequency = settings.TerrainFrequency;
+        constant.TerrainAmplitude = settings.TerrainAmplitude;
+        constant.TerrainBaseHeight = settings.TerrainBaseHeight;
+        constant.TerrainOctaves = settings.TerrainOctaves;
+        constant.TerrainColor = settings.TerrainColor;
+        constant.WaterFrequency = settings.WaterFrequency;
+        constant.WaterAmplitude = settings.WaterAmplitude;
+        constant.WaterLevel = settings.WaterLevel;
+        constant.WaterSpeedX = settings.WaterSpeedX;
+        constant.WaterSpeedZ = settings.WaterSpeedZ;
+        constant.WaterOctaves = settings.WaterOctaves;
+        constant.WaterColor = settings.WaterColor;
 
 		RenderManager::GetInstance()->SetConstant(
 			RenderManager::CONSTANT_TYPE::ENV, &constant, sizeof(constant));

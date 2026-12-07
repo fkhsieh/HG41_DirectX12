@@ -74,8 +74,8 @@ float perlinNoise3(in float3 vec)
 }
 
 
-//フラクタルパーリンノイズ
-float fbm2(in float2 vec, in int octave, in float2 offset = 0.0)
+//繝輔Λ繧ｯ繧ｿ繝ｫ繝代�ｼ繝ｪ繝ｳ繝弱う繧ｺ
+float fbm2(in float2 vec, in int octave, in float2 offset)
 {
     float value = 0.0;
     float amplitude = 0.5;
@@ -90,6 +90,12 @@ float fbm2(in float2 vec, in int octave, in float2 offset = 0.0)
     return value;
 }
 
+
+// Version without a moving noise offset.
+float fbm2(in float2 vec, in int octave)
+{
+    return fbm2(vec, octave, float2(0.0f, 0.0f));
+}
 
 float fbm3(in float3 vec, int octaves)
 {
@@ -144,4 +150,18 @@ float GetHeight(in float2 vec, in int octave)
 float GetWaterHeight(in float2 vec, in int octave, in float2 offset)
 {
     return fbm2(vec * 0.01, octave, offset) * 100.0;
+}
+
+// Adjustable FBM terrain height. The original 2-parameter GetHeight remains available.
+float GetHeight(in float2 vec, in int octave,
+                in float frequency, in float amplitude, in float baseHeight)
+{
+    return baseHeight + fbm2(vec * frequency, octave) * amplitude;
+}
+
+// Adjustable FBM water height. Offset is expressed in noise-space units.
+float GetWaterHeight(in float2 vec, in int octave, in float2 offset,
+                     in float frequency, in float amplitude, in float waterLevel)
+{
+    return waterLevel + fbm2(vec * frequency, octave, offset) * amplitude;
 }

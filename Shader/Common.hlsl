@@ -8,6 +8,19 @@ cbuffer EnvConstantBuffer : register(b0)
     float4x4    LightView;
     float4x4    LightProjection;
     float       Time;
+    float       TerrainFrequency;
+    float       TerrainAmplitude;
+    float       TerrainBaseHeight;
+    float       WaterFrequency;
+    float       WaterAmplitude;
+    float       WaterLevel;
+    float       WaterSpeedX;
+    float       WaterSpeedZ;
+    int         TerrainOctaves;
+    int         WaterOctaves;
+    float       EnvPadding;
+    float4      TerrainColor;
+    float4      WaterColor;
 };
 
 

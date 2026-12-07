@@ -24,7 +24,7 @@ struct MATERIAL
 
 
 
-// 16*4ƒoƒCƒg‹«ŠE///////////////////////
+// 16*4ãƒã‚¤ãƒˆå¢ƒç•Œ///////////////////////
 
 struct ENV_CONSTANT
 {
@@ -33,15 +33,49 @@ struct ENV_CONSTANT
 	XMFLOAT4X4		LightView;
 	XMFLOAT4X4		LightProjection;
 	float			Time;
+    float TerrainFrequency;
+    float TerrainAmplitude;
+    float TerrainBaseHeight;
+    float WaterFrequency;
+    float WaterAmplitude;
+    float WaterLevel;
+    float WaterSpeedX;
+    float WaterSpeedZ;
+    int TerrainOctaves;
+    int WaterOctaves;
+    float EnvPadding;
+    XMFLOAT4 TerrainColor;
+    XMFLOAT4 WaterColor;
 };
 
+
+struct SCENE_SETTINGS
+{
+    bool ShowTerrain = true;
+    bool ShowWater = true;
+    bool PauseWater = false;
+
+    float TerrainFrequency = 0.001f;
+    float TerrainAmplitude = 1000.0f;
+    float TerrainBaseHeight = 0.0f;
+    int TerrainOctaves = 5;
+    XMFLOAT4 TerrainColor{ 1.0f, 1.0f, 1.0f, 1.0f };
+
+    float WaterFrequency = 0.01f;
+    float WaterAmplitude = 100.0f;
+    float WaterLevel = 0.0f;
+    float WaterSpeedX = 0.1f;
+    float WaterSpeedZ = 0.05f;
+    int WaterOctaves = 5;
+    XMFLOAT4 WaterColor{ 0.05f, 0.2f, 0.2f, 1.0f };
+};
 
 struct CAMERA_CONSTANT
 {
 	XMFLOAT4X4		View;
 	XMFLOAT4X4		Projection;
 	XMFLOAT4		Position;
-	float			Exposure;//˜Io
+	float			Exposure;//éœ²å‡º
 };
 
 
@@ -194,24 +228,26 @@ private:
 
 	std::unique_ptr<VERTEX_BUFFER>		m_VertexBuffer;
 
-	//ƒVƒƒƒhƒEƒoƒbƒtƒ@
+	//ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ•ã‚¡
 	std::unique_ptr<RENDER_TARGET>		m_ShadowBuffer;
 
-	//Gƒoƒbƒtƒ@
-	std::unique_ptr<RENDER_TARGET>		m_ColorBuffer;//F
-	std::unique_ptr<RENDER_TARGET>		m_NormalBuffer;//–@ü
-	std::unique_ptr<RENDER_TARGET>		m_PositionBuffer;//ˆÊ’u
-	std::unique_ptr<RENDER_TARGET>		m_MaterialBuffer;//ƒ}ƒeƒŠƒAƒ‹
+	//Gãƒãƒƒãƒ•ã‚¡
+	std::unique_ptr<RENDER_TARGET>		m_ColorBuffer;//è‰²
+	std::unique_ptr<RENDER_TARGET>		m_NormalBuffer;//æ³•ç·š
+	std::unique_ptr<RENDER_TARGET>		m_PositionBuffer;//ä½ç½®
+	std::unique_ptr<RENDER_TARGET>		m_MaterialBuffer;//ãƒãƒ†ãƒªã‚¢ãƒ«
 
-	//ŠÂ‹«ƒeƒNƒXƒ`ƒƒ
+	//ç’°å¢ƒãƒ†ã‚¯ã‚¹ãƒãƒ£
 	std::unique_ptr<TEXTURE>			m_EnvironmentTexture;
 
-	//ƒ|ƒXƒgƒoƒbƒtƒ@
+	//ãƒã‚¹ãƒˆãƒãƒƒãƒ•ã‚¡
 	std::unique_ptr<RENDER_TARGET>		m_PostBuffer;
 
-	//ƒuƒ‹[ƒ€ƒoƒbƒtƒ@
+	//ãƒ–ãƒ«ãƒ¼ãƒ ãƒãƒƒãƒ•ã‚¡
 	std::unique_ptr<RENDER_TARGET>		m_BloomBuffer;
 
+
+	SCENE_SETTINGS m_SceneSettings{};
 
 	void Init();
 
@@ -233,6 +269,8 @@ public:
 
 	int GetBackBufferWidth() { return m_BackBufferWidth; }
 	int GetBackBufferHeight() { return m_BackBufferHeight; }
+	SCENE_SETTINGS& GetSceneSettings() { return m_SceneSettings; }
+	const SCENE_SETTINGS& GetSceneSettings() const { return m_SceneSettings; }
 
 
 
@@ -258,12 +296,12 @@ public:
 
 
 
-	//ƒŒƒ“ƒ_[ƒ^[ƒQƒbƒg
+	//ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆ
 	std::unique_ptr<RENDER_TARGET> CreateRenderTarget(unsigned int Width, unsigned int Height, DXGI_FORMAT Format, unsigned int MipLevel = 1);
 
 
 
-	//’è”ƒoƒbƒtƒ@
+	//å®šæ•°ãƒãƒƒãƒ•ã‚¡
 	enum class CONSTANT_TYPE
 	{
 		ENV,
@@ -276,7 +314,7 @@ public:
 
 
 
-	//ƒeƒNƒXƒ`ƒƒ
+	//ãƒ†ã‚¯ã‚¹ãƒãƒ£
 	enum class TEXTURE_TYPE
 	{
 		BASE_COLOR = (int)CONSTANT_TYPE::SUBSET + 1,
@@ -293,12 +331,12 @@ public:
 
 
 
-	//’¸“_ƒoƒbƒtƒ@
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡
 	std::unique_ptr<VERTEX_BUFFER> CreateVertexBuffer(unsigned int Stride, unsigned int Size);
 	void SetVertexBuffer(const VERTEX_BUFFER* VertexBuffer);
 
 
-	//ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@
+	//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡
 	std::unique_ptr<INDEX_BUFFER> CreateIndexBuffer(unsigned int Size);
 	void SetIndexBuffer(const INDEX_BUFFER* IndexBuffer);
 
