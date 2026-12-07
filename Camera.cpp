@@ -1,6 +1,7 @@
 #include "Main.h"
 #include "RenderManager.h"
 #include "Camera.h"
+#include <cmath>
 
 
 Camera::Camera()
