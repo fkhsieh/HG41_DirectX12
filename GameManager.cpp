@@ -49,7 +49,8 @@ void GameManager::Draw()
 
 	m_Light.Draw();
 
-	m_MeshField.DrawShadow();
+	if (m_RenderManger.GetSceneSettings().ShowTerrain)
+        m_MeshField.DrawShadow();
 
 	//m_TestObject.DrawShadow();
 
@@ -63,8 +64,10 @@ void GameManager::Draw()
 
 	m_Camera.Draw();
 	//m_Sky.Draw();
-	m_MeshField.Draw();
-	m_Water.Draw();
+	if (m_RenderManger.GetSceneSettings().ShowTerrain)
+        m_MeshField.Draw();
+	if (m_RenderManger.GetSceneSettings().ShowWater)
+        m_Water.Draw();
 	//m_Field.Draw();
 	//m_TestObject.Draw();
 
