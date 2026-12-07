@@ -143,5 +143,5 @@ float GetHeight(in float2 vec, in int octave)
 
 float GetWaterHeight(in float2 vec, in int octave, in float2 offset)
 {
-    return fbm2(vec * 0.01, octave, offset) * 100.0;
+    return fbm2(vec * 0.002, octave, offset) * 8.0;
 }

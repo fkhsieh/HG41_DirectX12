@@ -21,7 +21,7 @@ void Camera::Draw()
 	//ImGUI
 	{
 		ImGui::Begin("Camera");
-		ImGui::DragFloat3("Position",(float*)&m_Position, 0.1f);
+		ImGui::DragFloat3("Position",(float*)&m_Position, 1.0f);
 		ImGui::SliderFloat("Exposure", &m_Exposure, 0.1f, 100.0f);
 		ImGui::End();
 	}
@@ -37,7 +37,7 @@ void Camera::Draw()
 		XMMATRIX projection;
 		float aspect = (float)renderManager->GetBackBufferWidth()
 							/ renderManager->GetBackBufferHeight();
-		projection = XMMatrixPerspectiveFovLH(1.0f, aspect, 0.1f, 100.0f);
+		projection = XMMatrixPerspectiveFovLH(1.0f, aspect, 0.1f, 5000.0f);
 
 
 		CAMERA_CONSTANT constant{};

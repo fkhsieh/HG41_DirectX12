@@ -13,15 +13,18 @@ PS_INPUT main(VS_INPUT input)
     //input.Position.y = random2(input.Position.xz)*20;
     //input.Position.y = perlinNoise2(input.Position.xz) * 20;
     //input.Position.y = fbm2(input.Position.xz*0.01,3) * 100.0;
-    input.Position.y = GetWaterHeight(input.Position.xz,5,Time);
+    //input.Position.y = GetWaterHeight(input.Position.xz,5,Time);
 
-    
+    float2 waveOffset = float2(Time, Time);
+
+    input.Position.y = GetWaterHeight(
+    input.Position.xz, 5, waveOffset);
     
     float4 position = float4(input.Position, 1.0f);
     output.Position = mul(position, wvp);
 
     output.WorldPosition = mul(position, World);
-
+    output.LocalPosition = position;
     float4 normal = float4(input.Normal, 0.0f);
     output.Normal = mul(normal, World);
 
