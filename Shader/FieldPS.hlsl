@@ -4,10 +4,11 @@
 
 PS_OUTPUT_GEOMETRY main(PS_INPUT input)
 {
-    PS_OUTPUT_GEOMETRY output;
+    PS_OUTPUT_GEOMETRY output;   
+    output.Color = input.Color;
 //{ 
 //        //output.Color = TextureBaseColor.Sample(Sampler, input.TexCoord);
-//    output.Color = input.Color;
+//   
  
 //    //ñ@ê¸éZèo
 //    float dx = GetHeight(input.WorldPosition.xz + float2(0.2, 0.0), 10)
