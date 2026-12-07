@@ -32,6 +32,7 @@ struct ENV_CONSTANT
 	XMFLOAT4		LightColor;
 	XMFLOAT4X4		LightView;
 	XMFLOAT4X4		LightProjection;
+	float			Time;
 };
 
 

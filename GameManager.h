@@ -10,6 +10,7 @@
 #include "Light.h"
 #include "Tree.h"
 #include "MeshField.h"
+#include "Water.h"
 
 class GameManager
 {
@@ -28,6 +29,7 @@ private:
 
 	Tree				m_Tree;
 	MeshField			m_MeshField;
+	Water				m_Water;
 public:
 	static GameManager* GetInstance() { return m_Instance; }
 

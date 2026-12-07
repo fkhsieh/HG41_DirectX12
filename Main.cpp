@@ -127,7 +127,7 @@ int APIENTRY wWinMain(  _In_ HINSTANCE hInstance,
             {
                 dwCurrentTime = timeGetTime();
 
-                if ((dwCurrentTime - dwExecLastTime) >= (1000 / 60 / 5))
+                if ((dwCurrentTime - dwExecLastTime) >= (1000 / 60))
                 {
                     gameManager.Update();
                     gameManager.Draw();

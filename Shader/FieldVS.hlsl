@@ -10,8 +10,13 @@ PS_INPUT main(VS_INPUT input)
     wvp = mul(World, View);
     wvp = mul(wvp, Projection);
 
-    input.Position.y = random2(input.Position.xz);
+    //input.Position.y = random2(input.Position.xz)*20;
+    //input.Position.y = perlinNoise2(input.Position.xz) * 20;
+    //input.Position.y = fbm2(input.Position.xz*0.01,3) * 100.0;
+    input.Position.y = GetHeight(input.Position.xz,5);
 
+    
+    
     float4 position = float4(input.Position, 1.0f);
     output.Position = mul(position, wvp);
 

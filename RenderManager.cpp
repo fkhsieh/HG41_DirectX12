@@ -607,7 +607,23 @@ void RenderManager::Init()
 				RTVFormats, _countof(RTVFormats));
 	}
 
+	// フィールドジオメトリパイプライン
+	{
+		DXGI_FORMAT RTVFormats[] =
+		{
+			DXGI_FORMAT_R16G16B16A16_FLOAT,
+			DXGI_FORMAT_R16G16B16A16_FLOAT,
+			DXGI_FORMAT_R16G16B16A16_FLOAT,
+			DXGI_FORMAT_R16G16B16A16_FLOAT
+		};
 
+		m_PipelineState["Field"] =
+			CreatePipeline(
+				"Shader\\FieldVS.cso",
+				"Shader\\FieldPS.cso",
+				RTVFormats,
+				_countof(RTVFormats));
+	}
 
 	//ジオメトリパイプライン
 	{

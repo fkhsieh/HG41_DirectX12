@@ -7,6 +7,7 @@ cbuffer EnvConstantBuffer : register(b0)
     float4		LightColor;
     float4x4    LightView;
     float4x4    LightProjection;
+    float       Time;
 };
 
 

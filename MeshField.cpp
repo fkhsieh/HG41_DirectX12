@@ -126,11 +126,16 @@ void MeshField::DrawShadow()
 		->IASetPrimitiveTopology(
 			D3D_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP);
 
+	renderManager->SetPipelineState("FieldShadow");
+
+
 	//描画
 	renderManager->GetGraphicsCommandList()
 		->DrawIndexedInstanced(
 			(FIELD_X * 2 + 2) * (FIELD_Z - 1) - 2,
 			1, 0, 0, 0);
+
+	renderManager->SetPipelineState("Shadow");
 }
 
 void MeshField::Draw()
@@ -197,7 +202,7 @@ void MeshField::Draw()
 
 	//パイプライン設定
 	renderManager->SetPipelineState(
-		"FieldShadow");
+		"Field");
 
 	//描画
 	renderManager->GetGraphicsCommandList()
@@ -206,5 +211,5 @@ void MeshField::Draw()
 			1, 0, 0, 0);
 
 	//パイプライン設定
-	renderManager->SetPipelineState("Shadow");
+	renderManager->SetPipelineState("Geometry");
 }

@@ -11,7 +11,7 @@ Light::Light()
 
 void Light::Update()
 {
-
+	m_Time += 1.0f / 60.0f;
 }
 
 void Light::Draw()
@@ -68,6 +68,8 @@ void Light::Draw()
 
 		XMStoreFloat4x4(&constant.LightView, XMMatrixTranspose(view));
 		XMStoreFloat4x4(&constant.LightProjection, XMMatrixTranspose(projection));
+
+		constant.Time = m_Time;
 
 		RenderManager::GetInstance()->SetConstant(
 			RenderManager::CONSTANT_TYPE::ENV, &constant, sizeof(constant));

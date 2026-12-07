@@ -64,7 +64,7 @@ void GameManager::Draw()
 	m_Camera.Draw();
 	//m_Sky.Draw();
 	m_MeshField.Draw();
-
+	m_Water.Draw();
 	//m_Field.Draw();
 	//m_TestObject.Draw();
 

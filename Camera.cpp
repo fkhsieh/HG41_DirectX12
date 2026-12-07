@@ -5,7 +5,7 @@
 
 Camera::Camera()
 {
-	m_Position = { -2.0f, 5.5f, -5.5f };
+	m_Position = { -2.0f, 500.5f, 2000.0f };
 	m_Target = { 0.0f, 0.8f, 0.0f };
 }
 
