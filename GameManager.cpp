@@ -49,20 +49,25 @@ void GameManager::Draw()
 
 	m_Light.Draw();
 
-	m_Sky.Draw();
-	m_Field.Draw();
-	m_TestObject.DrawShadow();
+	m_MeshField.DrawShadow();
+
+	//m_TestObject.DrawShadow();
+
+	//m_Sky.Draw();
+	//m_Field.Draw();
+
 
 
 	m_RenderManger.DrawBegin();
 
 
 	m_Camera.Draw();
-
-	m_Sky.Draw();
-	m_Field.Draw();
-	m_TestObject.Draw();
+	//m_Sky.Draw();
 	m_MeshField.Draw();
+
+	//m_Field.Draw();
+	//m_TestObject.Draw();
+
 
 	//m_Tree.Draw();
 

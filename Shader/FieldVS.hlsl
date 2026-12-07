@@ -10,7 +10,7 @@ PS_INPUT main(VS_INPUT input)
     wvp = mul(World, View);
     wvp = mul(wvp, Projection);
 
-    input.Position.y = GetHeight(input.Position.xz, 5);
+    input.Position.y = random2(input.Position.xz);
 
     float4 position = float4(input.Position, 1.0f);
     output.Position = mul(position, wvp);

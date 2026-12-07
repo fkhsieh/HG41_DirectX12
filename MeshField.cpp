@@ -36,6 +36,7 @@ MeshField::MeshField()
 			}
 		}
 		m_VertexBuffer->Resource->Unmap(0, nullptr);
+
 		{
 			m_IndexBuffer = renderManager->CreateIndexBuffer(
 				(FIELD_X * 2 + 2) * (FIELD_Z - 1) - 2);
@@ -66,45 +67,29 @@ MeshField::MeshField()
 
 				index[i] = (z + 2) * FIELD_X;
 				i++;
-			}			
-		}
-m_IndexBuffer->Resource->Unmap(0, nullptr);
-	}
-
-	{
-		m_IndexBuffer = renderManager->CreateIndexBuffer(
-			(FIELD_X * 2 + 2) * (FIELD_Z - 1) - 2);
-
-		unsigned int* index{};
-		HRESULT hr = m_IndexBuffer->Resource->Map(
-			0, nullptr, (void**)&index);
-		assert(SUCCEEDED(hr));
-
-		unsigned int i = 0;
-
-		for (int z = 0; z < FIELD_Z - 1; z++)
-		{
-			for (int x = 0; x < FIELD_X; x++)
-			{
-				index[i] = (z + 1) * FIELD_X + x;
-				i++;
-
-				index[i] = z * FIELD_X + x;
-				i++;
 			}
 
-			if (z == FIELD_Z - 2)
-				break;
-
-			index[i] = z * FIELD_X + FIELD_X - 1;
-			i++;
-
-			index[i] = (z + 2) * FIELD_X;
-			i++;
+			m_IndexBuffer->Resource->Unmap(0, nullptr);
 		}
-
-		m_IndexBuffer->Resource->Unmap(0, nullptr);
 	}
+
+
+
+	// テクスチャ読み込み
+	m_TextureColor = renderManager->LoadTexture(
+		"Asset\\brick_pavement_03_diff_4k.dds");
+
+	m_TextureNormal = renderManager->LoadTexture(
+		"Asset\\brick_pavement_03_nor_dx_4k.dds");
+
+	m_TextureARM = renderManager->LoadTexture(
+		"Asset\\brick_pavement_03_arm_4k.dds");
+
+	// テクスチャ確認
+	assert(m_TextureColor != nullptr);
+	assert(m_TextureNormal != nullptr);
+	assert(m_TextureARM != nullptr);
+
 }
 
 void MeshField::DrawShadow()
