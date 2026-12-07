@@ -625,6 +625,24 @@ void RenderManager::Init()
 				_countof(RTVFormats));
 	}
 
+	// ウォーターパイプライン
+	{
+		DXGI_FORMAT RTVFormats[] =
+		{
+			DXGI_FORMAT_R16G16B16A16_FLOAT,
+			DXGI_FORMAT_R16G16B16A16_FLOAT,
+			DXGI_FORMAT_R16G16B16A16_FLOAT,
+			DXGI_FORMAT_R16G16B16A16_FLOAT
+		};
+
+		m_PipelineState["Water"] =
+			CreatePipeline(
+				"Shader\\WaterVS.cso",
+				"Shader\\WaterPS.cso",
+				RTVFormats,
+				_countof(RTVFormats));
+	}
+
 	//ジオメトリパイプライン
 	{
 		DXGI_FORMAT RTVFormats[] =

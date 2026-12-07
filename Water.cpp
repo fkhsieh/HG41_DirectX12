@@ -202,7 +202,7 @@ void Water::Draw()
 
 	//パイプライン設定
 	renderManager->SetPipelineState(
-		"Geometry");
+		"Water");
 
 	//描画
 	renderManager->GetGraphicsCommandList()

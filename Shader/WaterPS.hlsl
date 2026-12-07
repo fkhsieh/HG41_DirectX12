@@ -30,6 +30,6 @@ PS_OUTPUT_GEOMETRY main(PS_INPUT input)
     //output.Material.g = Material.Roughness;
     //output.Material.b = Material.Specular;
     output.Material.a = Material.Lit;
-
+    output.Color = float4(0.05f, 0.2f, 0.2f, 1.0f);
     return output;
 }
