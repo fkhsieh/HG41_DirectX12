@@ -57,7 +57,7 @@ void Light::Draw()
 
 	//ライト設定
 	{
-		ENV_CONSTANT constant;
+		ENV_CONSTANT constant{};
 
 		constant.LightDirection.x = m_Position.x - m_Target.x;
 		constant.LightDirection.y = m_Position.y - m_Target.y;
@@ -70,6 +70,45 @@ void Light::Draw()
 		XMStoreFloat4x4(&constant.LightProjection, XMMatrixTranspose(projection));
 
 		constant.Time = m_Time;
+
+
+		const SCENE_SETTINGS& settings =
+			renderManager->GetSceneSettings();
+
+		// 地形
+		constant.TerrainFrequency =
+			settings.TerrainFrequency;
+
+		constant.TerrainHeight =
+			settings.TerrainHeight;
+
+		constant.TerrainOctaves =
+			settings.TerrainOctaves;
+
+		// 水面
+		constant.WaterFrequency =
+			settings.WaterFrequency;
+
+		constant.WaveHeight =
+			settings.WaveHeight;
+
+		constant.WaterLevel =
+			settings.WaterLevel;
+
+		constant.WaveSpeed =
+			settings.WaveSpeed;
+
+		constant.WaterOctaves =
+			settings.WaterOctaves;
+
+		// 材質
+		constant.WaterRoughness =
+			settings.WaterRoughness;
+
+		constant.NormalStrength =
+			settings.NormalStrength;
+
+
 
 		RenderManager::GetInstance()->SetConstant(
 			RenderManager::CONSTANT_TYPE::ENV, &constant, sizeof(constant));

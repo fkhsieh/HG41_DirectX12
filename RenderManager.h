@@ -23,6 +23,25 @@ struct MATERIAL
 };
 
 
+struct SCENE_SETTINGS
+{
+	// 
+	float TerrainFrequency = 0.001f;
+	float TerrainHeight = 1000.0f;
+	int TerrainOctaves = 5;
+
+	// 
+	float WaterFrequency = 0.002f;
+	float WaveHeight = 8.0f;
+	float WaterLevel = 0.0f;
+	float WaveSpeed = 1.0f;
+	int WaterOctaves = 5;
+
+	// 
+	float WaterRoughness = 0.5f;
+	float NormalStrength = 0.2f;
+};
+
 
 // 16*4ƒoƒCƒg‹«ŠE///////////////////////
 
@@ -33,6 +52,21 @@ struct ENV_CONSTANT
 	XMFLOAT4X4		LightView;
 	XMFLOAT4X4		LightProjection;
 	float			Time;
+
+
+	float TerrainFrequency;
+	float TerrainHeight;
+	int TerrainOctaves;
+
+	float WaterFrequency;
+	float WaveHeight;
+	float WaterLevel;
+	float WaveSpeed;
+
+	int WaterOctaves;
+	float WaterRoughness;
+	float NormalStrength;
+	float Padding;
 };
 
 
@@ -220,7 +254,8 @@ private:
 
 	unsigned int CreateRenderTargetView(ID3D12Resource* Resource, unsigned int MipLevel = 0);
 	D3D12_CPU_DESCRIPTOR_HANDLE GetRenderTargetViewHandle(unsigned int RTVIndex);
-
+	
+	SCENE_SETTINGS m_SceneSettings{};
 
 public:
 
@@ -307,6 +342,9 @@ public:
 
 
 
-
+	SCENE_SETTINGS& GetSceneSettings()
+	{
+		return m_SceneSettings;
+	}
 };
 

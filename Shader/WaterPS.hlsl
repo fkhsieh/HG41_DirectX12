@@ -45,36 +45,76 @@ PS_OUTPUT_GEOMETRY main(PS_INPUT input)
     //====================================
     // 水面アニメーション
     //====================================
-    float2 waveOffset = float2(Time, Time);
+    //float2 waveOffset = float2(Time, Time);
 
+    //float2 waveOffset =
+    //float2(Time * WaveSpeed, Time * WaveSpeed);
+    
+    //const float delta = 2.0f;
+    //float2 p = input.LocalPosition.xz;
+
+    //float dx =
+    //    GetWaterHeight(
+    //        p + float2(delta, 0.0f), 5, waveOffset)
+    //    - GetWaterHeight(
+    //        p - float2(delta, 0.0f), 5, waveOffset);
+
+    //float dz =
+    //    GetWaterHeight(
+    //        p + float2(0.0f, delta), 5, waveOffset)
+    //    - GetWaterHeight(
+    //        p - float2(0.0f, delta), 5, waveOffset);
+
+    //float3 N = normalize(
+    //    float3(-dx, 2.0f * delta, -dz)
+    //);
+
+    float2 waveOffset = float2(
+    Time * WaveSpeed,
+    Time * WaveSpeed
+);
+    
     const float delta = 2.0f;
     float2 p = input.LocalPosition.xz;
 
     float dx =
-        GetWaterHeight(
-            p + float2(delta, 0.0f), 5, waveOffset)
-        - GetWaterHeight(
-            p - float2(delta, 0.0f), 5, waveOffset);
+    GetWaterHeight(
+        p + float2(delta, 0.0f),
+        WaterOctaves, waveOffset,
+        WaterFrequency, WaveHeight, WaterLevel)
+    -
+    GetWaterHeight(
+        p - float2(delta, 0.0f),
+        WaterOctaves, waveOffset,
+        WaterFrequency, WaveHeight, WaterLevel);
 
     float dz =
-        GetWaterHeight(
-            p + float2(0.0f, delta), 5, waveOffset)
-        - GetWaterHeight(
-            p - float2(0.0f, delta), 5, waveOffset);
+    GetWaterHeight(
+        p + float2(0.0f, delta),
+        WaterOctaves, waveOffset,
+        WaterFrequency, WaveHeight, WaterLevel)
+    -
+    GetWaterHeight(
+        p - float2(0.0f, delta),
+        WaterOctaves, waveOffset,
+        WaterFrequency, WaveHeight, WaterLevel);
 
     float3 N = normalize(
-        float3(-dx, 2.0f * delta, -dz)
-    );
+    float3(-dx, 2.0f * delta, -dz));
 
+    
     //====================================
     // テクスチャ座標
     //====================================
     float2 uv = input.TexCoord * 0.05f;
 
     // 細かい波紋を時間で移動させる
+    //float2 normalUV = uv +
+    //    float2(Time * 0.01f, Time * 0.005f);
     float2 normalUV = uv +
-        float2(Time * 0.01f, Time * 0.005f);
-
+    float2(
+        Time * 0.01f * WaveSpeed,
+        Time * 0.005f * WaveSpeed);
     //====================================
     // ノーマルマップ
     //====================================
@@ -88,7 +128,7 @@ PS_OUTPUT_GEOMETRY main(PS_INPUT input)
     mapNormal.y = -mapNormal.y;
 
     // ノーマル強度
-    float normalStrength = 0.2f;
+    float normalStrength = NormalStrength;
     mapNormal.xy *= normalStrength;
 
     mapNormal.z = sqrt(saturate(
@@ -144,7 +184,7 @@ PS_OUTPUT_GEOMETRY main(PS_INPUT input)
     // 水面マテリアル
     //====================================
     output.Material.r = 1.0f; // AO
-    output.Material.g = 0.5f; // Roughness
+    output.Material.g = WaterRoughness; // Roughness
     output.Material.b = 0.0f; // Metallic
     output.Material.a = 1.0f; // Lit
 

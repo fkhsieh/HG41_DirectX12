@@ -145,3 +145,35 @@ float GetWaterHeight(in float2 vec, in int octave, in float2 offset)
 {
     return fbm2(vec * 0.002, octave, offset) * 8.0;
 }
+
+
+
+// 調整可能な地形高度
+float GetHeight(
+    float2 position,
+    int octaves,
+    float frequency,
+    float amplitude)
+{
+    return fbm2(
+        position * frequency,
+        octaves,
+        float2(0.0f, 0.0f)
+    ) * amplitude;
+}
+
+// 調整可能な水面高度
+float GetWaterHeight(
+    float2 position,
+    int octaves,
+    float2 offset,
+    float frequency,
+    float amplitude,
+    float waterLevel)
+{
+    return waterLevel + fbm2(
+        position * frequency,
+        octaves,
+        offset
+    ) * amplitude;
+}

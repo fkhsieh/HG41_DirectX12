@@ -23,6 +23,85 @@ void Camera::Draw()
 		ImGui::Begin("Camera");
 		ImGui::DragFloat3("Position",(float*)&m_Position, 1.0f);
 		ImGui::SliderFloat("Exposure", &m_Exposure, 0.1f, 100.0f);
+		
+
+        SCENE_SETTINGS& settings =
+            renderManager->GetSceneSettings();
+
+        ImGui::SetNextWindowSize(
+            ImVec2(380, 460),
+            ImGuiCond_FirstUseEver);
+
+        if (ImGui::Begin("Terrain & Water"))
+        {
+            //================================
+            // ínå`ê›íË
+            //================================
+            if (ImGui::CollapsingHeader(
+                "Terrain",
+                ImGuiTreeNodeFlags_DefaultOpen))
+            {
+                ImGui::SliderFloat(
+                    "Terrain Height",
+                    &settings.TerrainHeight,
+                    0.0f, 2000.0f);
+
+                ImGui::SliderFloat(
+                    "Terrain Frequency",
+                    &settings.TerrainFrequency,
+                    0.0001f, 0.01f, "%.4f");
+
+                ImGui::SliderInt(
+                    "Terrain Octaves",
+                    &settings.TerrainOctaves,
+                    1, 8);
+            }
+
+            //================================
+            // êÖñ ê›íË
+            //================================
+            if (ImGui::CollapsingHeader(
+                "Water",
+                ImGuiTreeNodeFlags_DefaultOpen))
+            {
+                ImGui::SliderFloat(
+                    "Wave Height",
+                    &settings.WaveHeight,
+                    0.0f, 50.0f);
+
+                ImGui::SliderFloat(
+                    "Water Frequency",
+                    &settings.WaterFrequency,
+                    0.0005f, 0.015f, "%.4f");
+
+                ImGui::SliderFloat(
+                    "Water Level",
+                    &settings.WaterLevel,
+                    -200.0f, 500.0f);
+
+                ImGui::SliderFloat(
+                    "Wave Speed",
+                    &settings.WaveSpeed,
+                    0.0f, 3.0f);
+
+                ImGui::SliderInt(
+                    "Water Octaves",
+                    &settings.WaterOctaves,
+                    1, 8);
+
+                ImGui::SliderFloat(
+                    "Water Roughness",
+                    &settings.WaterRoughness,
+                    0.1f, 1.0f);
+
+                ImGui::SliderFloat(
+                    "Normal Strength",
+                    &settings.NormalStrength,
+                    0.0f, 1.0f);
+            }
+        }
+
+        ImGui::End();
 		ImGui::End();
 	}
 	

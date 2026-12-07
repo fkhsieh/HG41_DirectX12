@@ -15,10 +15,25 @@ PS_INPUT main(VS_INPUT input)
     //input.Position.y = fbm2(input.Position.xz*0.01,3) * 100.0;
     //input.Position.y = GetWaterHeight(input.Position.xz,5,Time);
 
-    float2 waveOffset = float2(Time, Time);
+    //float2 waveOffset = float2(Time, Time);
+
+    //input.Position.y = GetWaterHeight(
+    //input.Position.xz, 5, waveOffset);
+    
+    
+    float2 waveOffset = float2(
+    Time * WaveSpeed,
+    Time * WaveSpeed);
 
     input.Position.y = GetWaterHeight(
-    input.Position.xz, 5, waveOffset);
+    input.Position.xz,
+    WaterOctaves,
+    waveOffset,
+    WaterFrequency,
+    WaveHeight,
+    WaterLevel);
+
+    
     
     float4 position = float4(input.Position, 1.0f);
     output.Position = mul(position, wvp);
