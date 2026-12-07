@@ -75,7 +75,7 @@ Water::Water()
 
 
 
-	// ƒeƒNƒXƒ`ƒƒ“Ç‚Ýž‚Ý
+	// ãƒ†ã‚¯ã‚¹ãƒãƒ£èª­ã¿è¾¼ã¿
 	m_TextureColor = renderManager->LoadTexture(
 		"Asset\\brick_pavement_03_diff_4k.dds");
 
@@ -85,7 +85,7 @@ Water::Water()
 	m_TextureARM = renderManager->LoadTexture(
 		"Asset\\brick_pavement_03_arm_4k.dds");
 
-	// ƒeƒNƒXƒ`ƒƒŠm”F
+	// ãƒ†ã‚¯ã‚¹ãƒãƒ£ç¢ºèª
 	assert(m_TextureColor != nullptr);
 	assert(m_TextureNormal != nullptr);
 	assert(m_TextureARM != nullptr);
@@ -97,7 +97,7 @@ void Water::DrawShadow()
 	RenderManager* renderManager =
 		RenderManager::GetInstance();
 
-	//ƒ}ƒgƒŠƒNƒXÝ’è
+	//ãƒžãƒˆãƒªã‚¯ã‚¹è¨­å®š
 	{
 		XMMATRIX world = XMMatrixIdentity();
 
@@ -113,15 +113,15 @@ void Water::DrawShadow()
 			sizeof(constant));
 	}
 
-	//’¸“_ƒoƒbƒtƒ@Ý’è
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡è¨­å®š
 	renderManager->SetVertexBuffer(
 		m_VertexBuffer.get());
 
-	//ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@Ý’è
+	//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡è¨­å®š
 	renderManager->SetIndexBuffer(
 		m_IndexBuffer.get());
 
-	//ƒgƒ|ƒƒWÝ’è
+	//ãƒˆãƒãƒ­ã‚¸è¨­å®š
 	renderManager->GetGraphicsCommandList()
 		->IASetPrimitiveTopology(
 			D3D_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP);
@@ -129,7 +129,7 @@ void Water::DrawShadow()
 	renderManager->SetPipelineState("Geometry");
 
 
-	//•`‰æ
+	//æç”»
 	renderManager->GetGraphicsCommandList()
 		->DrawIndexedInstanced(
 			(FIELD_X * 2 + 2) * (FIELD_Z - 1) - 2,
@@ -143,7 +143,7 @@ void Water::Draw()
 	RenderManager* renderManager =
 		RenderManager::GetInstance();
 
-	//ƒ}ƒgƒŠƒNƒXÝ’è
+	//ãƒžãƒˆãƒªã‚¯ã‚¹è¨­å®š
 	{
 		XMMATRIX world = XMMatrixIdentity();
 
@@ -159,7 +159,7 @@ void Water::Draw()
 			sizeof(constant));
 	}
 
-	//ƒ}ƒeƒŠƒAƒ‹Ý’è
+	//ãƒžãƒ†ãƒªã‚¢ãƒ«è¨­å®š
 	{
 		SUBSET_CONSTANT constant{};
 
@@ -174,15 +174,15 @@ void Water::Draw()
 			sizeof(constant));
 	}
 
-	//’¸“_ƒoƒbƒtƒ@Ý’è
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡è¨­å®š
 	renderManager->SetVertexBuffer(
 		m_VertexBuffer.get());
 
-	//ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@Ý’è
+	//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡è¨­å®š
 	renderManager->SetIndexBuffer(
 		m_IndexBuffer.get());
 
-	//ƒeƒNƒXƒ`ƒƒÝ’è
+	//ãƒ†ã‚¯ã‚¹ãƒãƒ£è¨­å®š
 	renderManager->SetTexture(
 		RenderManager::TEXTURE_TYPE::BASE_COLOR,
 		m_TextureColor.get());
@@ -195,21 +195,21 @@ void Water::Draw()
 		RenderManager::TEXTURE_TYPE::MATERIAL,
 		m_TextureARM.get());
 
-	//ƒgƒ|ƒƒWÝ’è
+	//ãƒˆãƒãƒ­ã‚¸è¨­å®š
 	renderManager->GetGraphicsCommandList()
 		->IASetPrimitiveTopology(
 			D3D_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP);
 
-	//ƒpƒCƒvƒ‰ƒCƒ“Ý’è
+	//ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³è¨­å®š
 	renderManager->SetPipelineState(
-		"Geometry");
+        "Water");
 
-	//•`‰æ
+	//æç”»
 	renderManager->GetGraphicsCommandList()
 		->DrawIndexedInstanced(
 			(FIELD_X * 2 + 2) * (FIELD_Z - 1) - 2,
 			1, 0, 0, 0);
 
-	//ƒpƒCƒvƒ‰ƒCƒ“Ý’è
+	//ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³è¨­å®š
 	renderManager->SetPipelineState("Geometry");
 }
