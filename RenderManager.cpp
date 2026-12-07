@@ -95,7 +95,7 @@ void RenderManager::Init()
 
 #if defined(_DEBUG)
 
-	//ƒfƒoƒbƒOƒŒƒCƒ„[—LŒø
+	//ãƒ‡ãƒãƒƒã‚°ãƒ¬ã‚¤ãƒ¤ãƒ¼æœ‰åŠ¹
 	{
 		ComPtr<ID3D12Debug1>	debugController;
 		if (SUCCEEDED(D3D12GetDebugInterface(IID_PPV_ARGS(&debugController))))
@@ -119,7 +119,7 @@ void RenderManager::Init()
 #endif
 
 
-	//ƒfƒoƒCƒX¶¬
+	//ãƒ‡ãƒã‚¤ã‚¹ç”Ÿæˆ
 	{
 		UINT flag{};
 		hr = CreateDXGIFactory2(flag, IID_PPV_ARGS(&m_Factory));
@@ -135,7 +135,7 @@ void RenderManager::Init()
 
 
 
-	//ƒRƒ}ƒ“ƒhƒLƒ…[¶¬
+	//ã‚³ãƒãƒ³ãƒ‰ã‚­ãƒ¥ãƒ¼ç”Ÿæˆ
 	{
 		D3D12_COMMAND_QUEUE_DESC commandQueueDesc{};
 
@@ -156,7 +156,7 @@ void RenderManager::Init()
 
 
 
-	//ƒRƒ}ƒ“ƒhƒAƒƒP[ƒ^EƒŠƒXƒg¶¬
+	//ã‚³ãƒãƒ³ãƒ‰ã‚¢ãƒ­ã‚±ãƒ¼ã‚¿ãƒ»ãƒªã‚¹ãƒˆç”Ÿæˆ
 	{
 		hr = m_Device->CreateCommandAllocator(D3D12_COMMAND_LIST_TYPE_DIRECT, IID_PPV_ARGS(&m_GraphicsCommandAllocator[0]));
 		assert(SUCCEEDED(hr));
@@ -176,7 +176,7 @@ void RenderManager::Init()
 
 
 
-	//ƒXƒƒbƒvƒ`ƒF[ƒ“¶¬
+	//ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ãƒ¼ãƒ³ç”Ÿæˆ
 	{
 		DXGI_SWAP_CHAIN_DESC swapChainDesc{};
 		ComPtr<IDXGISwapChain> swapChain{};
@@ -211,7 +211,7 @@ void RenderManager::Init()
 
 
 
-	//ƒŒƒ“ƒ_[ƒ^[ƒQƒbƒg¶¬
+	//ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆç”Ÿæˆ
 	{
 		D3D12_DESCRIPTOR_HEAP_DESC heapDesc{};
 		heapDesc.NumDescriptors = 2;
@@ -243,7 +243,7 @@ void RenderManager::Init()
 
 
 
-	//ƒfƒvƒXƒoƒbƒtƒ@—pƒfƒXƒNƒŠƒvƒ^ƒq[ƒv
+	//ãƒ‡ãƒ—ã‚¹ãƒãƒƒãƒ•ã‚¡ç”¨ãƒ‡ã‚¹ã‚¯ãƒªãƒ—ã‚¿ãƒ’ãƒ¼ãƒ—
 	{
 		D3D12_DESCRIPTOR_HEAP_DESC descriptorHeapDesc{};
 		descriptorHeapDesc.NumDescriptors = 1;///////////////////////////////////
@@ -258,7 +258,7 @@ void RenderManager::Init()
 
 
 
-	//ƒfƒvƒXƒoƒbƒtƒ@¶¬
+	//ãƒ‡ãƒ—ã‚¹ãƒãƒƒãƒ•ã‚¡ç”Ÿæˆ
 	{
 		D3D12_RESOURCE_DESC resourceDesc{};
 		resourceDesc.Dimension = D3D12_RESOURCE_DIMENSION_TEXTURE2D;
@@ -307,7 +307,7 @@ void RenderManager::Init()
 
 
 
-	//”Ä—pƒfƒXƒNƒŠƒvƒ^ƒq[ƒv
+	//æ±ç”¨ãƒ‡ã‚¹ã‚¯ãƒªãƒ—ã‚¿ãƒ’ãƒ¼ãƒ—
 	{
 		D3D12_DESCRIPTOR_HEAP_DESC desc;
 		desc.Flags = D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE;
@@ -361,7 +361,7 @@ void RenderManager::Init()
 	}
 
 
-	//”Ä—p’è”ƒoƒbƒtƒ@
+	//æ±ç”¨å®šæ•°ãƒãƒƒãƒ•ã‚¡
 	for (int i = 0; i < 2; i++)
 	{
 		{
@@ -429,14 +429,14 @@ void RenderManager::Init()
 
 
 
-	//ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ¶¬
+	//ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ç”Ÿæˆ
 	{
 
 		D3D12_ROOT_PARAMETER		rootParameters[12]{};
 		D3D12_DESCRIPTOR_RANGE		range[12]{};
 
 
-		//’è”ƒoƒbƒtƒ@
+		//å®šæ•°ãƒãƒƒãƒ•ã‚¡
 		for (unsigned int i = 0; i < 4; i++)
 		{
 			range[i].NumDescriptors = 1;
@@ -451,7 +451,7 @@ void RenderManager::Init()
 		}
 
 
-		//ƒeƒNƒXƒ`ƒƒ
+		//ãƒ†ã‚¯ã‚¹ãƒãƒ£
 		for (unsigned int i = 4; i < 12; i++)
 		{
 			range[i].NumDescriptors = 1;
@@ -466,7 +466,7 @@ void RenderManager::Init()
 		}
 
 
-		//ƒTƒ“ƒvƒ‰[
+		//ã‚µãƒ³ãƒ—ãƒ©ãƒ¼
 		D3D12_STATIC_SAMPLER_DESC	samplerDesc[2]{};
 		//samplerDesc[0].Filter = D3D12_FILTER_MIN_MAG_MIP_LINEAR;
 		samplerDesc[0].Filter = D3D12_FILTER_ANISOTROPIC;
@@ -520,11 +520,11 @@ void RenderManager::Init()
 
 
 
-	//ƒXƒvƒ‰ƒCƒgƒ|ƒŠƒSƒ“
+	//ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆãƒãƒªã‚´ãƒ³
 	{
 		m_VertexBuffer = CreateVertexBuffer(sizeof(VERTEX_3D), 4);
 
-		//’¸“_ƒf[ƒ^‚Ì‘‚«‚İ
+		//é ‚ç‚¹ãƒ‡ãƒ¼ã‚¿ã®æ›¸ãè¾¼ã¿
 		VERTEX_3D* buffer{};
 		hr = m_VertexBuffer->Resource->Map(0, nullptr, (void**)&buffer);
 		assert(SUCCEEDED(hr));
@@ -553,7 +553,7 @@ void RenderManager::Init()
 	}
 
 
-	//ƒpƒCƒvƒ‰ƒCƒ“¶¬iP.31`j
+	//ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ç”Ÿæˆï¼ˆP.31ï½ï¼‰
 	{
 		DXGI_FORMAT RTVFormats[] =
 		{
@@ -580,7 +580,7 @@ void RenderManager::Init()
 				RTVFormats, _countof(RTVFormats));
 	}
 
-	//ƒVƒƒƒhƒEƒpƒCƒvƒ‰ƒCƒ“
+	//ã‚·ãƒ£ãƒ‰ã‚¦ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³
 	{
 		DXGI_FORMAT RTVFormats[] =
 		{
@@ -594,7 +594,7 @@ void RenderManager::Init()
 				RTVFormats, _countof(RTVFormats));
 	}
 
-	//ƒtƒB[ƒ‹ƒhƒVƒƒƒhƒEƒpƒCƒvƒ‰ƒCƒ“
+	//ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰ã‚·ãƒ£ãƒ‰ã‚¦ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³
 	{
 		DXGI_FORMAT RTVFormats[] =
 		{
@@ -607,7 +607,7 @@ void RenderManager::Init()
 				RTVFormats, _countof(RTVFormats));
 	}
 
-	// ƒtƒB[ƒ‹ƒhƒWƒIƒƒgƒŠƒpƒCƒvƒ‰ƒCƒ“
+	// ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰ã‚¸ã‚ªãƒ¡ãƒˆãƒªãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³
 	{
 		DXGI_FORMAT RTVFormats[] =
 		{
@@ -625,7 +625,24 @@ void RenderManager::Init()
 				_countof(RTVFormats));
 	}
 
-	//ƒWƒIƒƒgƒŠƒpƒCƒvƒ‰ƒCƒ“
+    // ã‚¦ã‚©ãƒ¼ã‚¿ãƒ¼ç”¨ã‚¸ã‚ªãƒ¡ãƒˆãƒªãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³
+    {
+        DXGI_FORMAT RTVFormats[] =
+        {
+            DXGI_FORMAT_R16G16B16A16_FLOAT,
+            DXGI_FORMAT_R16G16B16A16_FLOAT,
+            DXGI_FORMAT_R16G16B16A16_FLOAT,
+            DXGI_FORMAT_R16G16B16A16_FLOAT
+        };
+
+        m_PipelineState["Water"] =
+            CreatePipeline(
+                "Shader\\WaterVS.cso",
+                "Shader\\WaterPS.cso",
+                RTVFormats, _countof(RTVFormats));
+    }
+
+	//ã‚¸ã‚ªãƒ¡ãƒˆãƒªãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³
 	{
 		DXGI_FORMAT RTVFormats[] =
 		{
@@ -641,7 +658,7 @@ void RenderManager::Init()
 				"Shader\\GeometryPS.cso",
 				RTVFormats, _countof(RTVFormats));
 	}
-	//ƒvƒƒV[ƒWƒƒƒ‹ƒeƒNƒXƒ`ƒƒƒpƒCƒvƒ‰ƒCƒ“
+	//ãƒ—ãƒ­ã‚·ãƒ¼ã‚¸ãƒ£ãƒ«ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³
 	{
 		DXGI_FORMAT RTVFormats[] =
 		{
@@ -656,7 +673,7 @@ void RenderManager::Init()
 				"Shader\\ProceduralTexturePS.cso",
 				RTVFormats, _countof(RTVFormats));
 	}
-	//ƒfƒtƒ@[ƒhƒpƒCƒvƒ‰ƒCƒ“
+	//ãƒ‡ãƒ•ã‚¡ãƒ¼ãƒ‰ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³
 	{
 		DXGI_FORMAT RTVFormats[] =
 		{
@@ -670,7 +687,7 @@ void RenderManager::Init()
 				RTVFormats, _countof(RTVFormats));
 	}
 
-	//ƒuƒ‹[ƒ€ƒpƒCƒvƒ‰ƒCƒ“
+	//ãƒ–ãƒ«ãƒ¼ãƒ ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³
 	{
 		DXGI_FORMAT RTVFormats[] =
 		{
@@ -684,7 +701,7 @@ void RenderManager::Init()
 				RTVFormats, _countof(RTVFormats));
 	}
 
-	//ƒ|ƒXƒgƒGƒtƒFƒNƒgƒpƒCƒvƒ‰ƒCƒ“
+	//ãƒã‚¹ãƒˆã‚¨ãƒ•ã‚§ã‚¯ãƒˆãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³
 	{
 		DXGI_FORMAT RTVFormats[] =
 		{
@@ -699,13 +716,13 @@ void RenderManager::Init()
 	}
 
 
-	//ƒVƒƒƒhƒEƒoƒbƒtƒ@¶¬
+	//ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ•ã‚¡ç”Ÿæˆ
 	m_ShadowBuffer = CreateRenderTarget(m_BackBufferWidth,
 		m_BackBufferHeight, DXGI_FORMAT_R32_FLOAT);
 	m_ShadowBuffer->Resource->SetName(L"ShadowBuffer");
 
 
-	//Gƒoƒbƒtƒ@¶¬
+	//Gãƒãƒƒãƒ•ã‚¡ç”Ÿæˆ
 	{
 		m_ColorBuffer = CreateRenderTarget(m_BackBufferWidth,
 			m_BackBufferHeight, DXGI_FORMAT_R16G16B16A16_FLOAT);
@@ -725,19 +742,19 @@ void RenderManager::Init()
 	}
 
 
-	//ƒ|ƒXƒgƒoƒbƒtƒ@¶¬
+	//ãƒã‚¹ãƒˆãƒãƒƒãƒ•ã‚¡ç”Ÿæˆ
 	m_PostBuffer = CreateRenderTarget(m_BackBufferWidth,
 		m_BackBufferHeight, DXGI_FORMAT_R16G16B16A16_FLOAT);
 	m_PostBuffer->Resource->SetName(L"PostBuffer");
 
 
-	//ƒuƒ‹[ƒ€ƒoƒbƒtƒ@¶¬
+	//ãƒ–ãƒ«ãƒ¼ãƒ ãƒãƒƒãƒ•ã‚¡ç”Ÿæˆ
 	m_BloomBuffer = CreateRenderTarget(m_BackBufferWidth / 4,
 		m_BackBufferHeight / 4, DXGI_FORMAT_R16G16B16A16_FLOAT);
 	m_BloomBuffer->Resource->SetName(L"BloomBuffer");
 
 
-	//ŠÂ‹«ƒeƒNƒXƒ`ƒƒ“Ç‚İ‚İ
+	//ç’°å¢ƒãƒ†ã‚¯ã‚¹ãƒãƒ£èª­ã¿è¾¼ã¿
 	m_EnvironmentTexture = LoadTexture("Asset\\charolettenbrunn_park_2k.dds");
 
 }
@@ -751,7 +768,7 @@ void RenderManager::Init()
 void RenderManager::WaitGPU()
 {
 
-	//Às‚µ‚½ƒRƒ}ƒ“ƒh‚ÌI—¹‘Ò‚¿
+	//å®Ÿè¡Œã—ãŸã‚³ãƒãƒ³ãƒ‰ã®çµ‚äº†å¾…ã¡
 	m_CommandQueue->Signal(m_Fence.Get(), m_Frame[m_RTIndex]);
 
 	m_Fence->SetEventOnCompletion(m_Frame[m_RTIndex], m_FenceEvent);
@@ -772,17 +789,17 @@ void RenderManager::WaitGPU()
 void RenderManager::DrawShadowBegin()
 {
 
-	//”Ä—pƒfƒXƒNƒŠƒvƒ^ƒq[ƒv
+	//æ±ç”¨ãƒ‡ã‚¹ã‚¯ãƒªãƒ—ã‚¿ãƒ’ãƒ¼ãƒ—
 	ID3D12DescriptorHeap* dh[] = { m_SRVDescriptorHeap.Get() };
 	m_GraphicsCommandList->SetDescriptorHeaps(_countof(dh), dh);
 
-	//ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ‚Ìİ’è
+	//ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ã®è¨­å®š
 	m_GraphicsCommandList->SetGraphicsRootSignature(m_RootSignature.Get());
 
-	//ƒRƒ“ƒXƒ^ƒ“ƒgƒoƒbƒtƒ@‰Šú‰»
+	//ã‚³ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡åˆæœŸåŒ–
 	m_ConstantBufferIndex[m_RTIndex] = 0;
 
-	//ƒrƒ…[ƒ|[ƒg‚ÆƒVƒU[‹éŒ`‚Ìİ’è
+	//ãƒ“ãƒ¥ãƒ¼ãƒãƒ¼ãƒˆã¨ã‚·ã‚¶ãƒ¼çŸ©å½¢ã®è¨­å®š
 	m_GraphicsCommandList->RSSetViewports(1, &m_Viewport);
 	m_GraphicsCommandList->RSSetScissorRects(1, &m_ScissorRect);
 
@@ -803,7 +820,7 @@ void RenderManager::DrawShadowBegin()
 	}
 
 
-	//ƒŠƒ\[ƒXƒoƒŠƒA
+	//ãƒªã‚½ãƒ¼ã‚¹ãƒãƒªã‚¢
 	m_GraphicsCommandList->ResourceBarrier(1,
 		&CD3DX12_RESOURCE_BARRIER::Transition(
 			m_ShadowBuffer->Resource.Get(),
@@ -811,7 +828,7 @@ void RenderManager::DrawShadowBegin()
 			D3D12_RESOURCE_STATE_RENDER_TARGET));
 
 
-	//ƒŒƒ“ƒ_[ƒ^[ƒQƒbƒg‚Ìİ’è
+	//ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®è¨­å®š
 	D3D12_CPU_DESCRIPTOR_HANDLE renderTargets[] =
 	{
 		m_ShadowBuffer->RTVHandle,
@@ -820,7 +837,7 @@ void RenderManager::DrawShadowBegin()
 		renderTargets, false, &m_DepthBufferHandle);
 
 
-	//ƒfƒvƒXƒoƒbƒtƒ@EƒŒƒ“ƒ_[ƒ^[ƒQƒbƒg‚ÌƒNƒŠƒA
+	//ãƒ‡ãƒ—ã‚¹ãƒãƒƒãƒ•ã‚¡ãƒ»ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®ã‚¯ãƒªã‚¢
 	FLOAT clearColor[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
 	m_GraphicsCommandList->ClearRenderTargetView(m_ShadowBuffer->RTVHandle, clearColor, 0, nullptr);
 	m_GraphicsCommandList->ClearDepthStencilView(m_DepthBufferHandle, D3D12_CLEAR_FLAG_DEPTH, 1.0f, 0, 0, nullptr);
@@ -832,7 +849,7 @@ void RenderManager::DrawShadowBegin()
 
 void RenderManager::DrawBegin()
 {
-	//ƒŠƒ\[ƒXƒoƒŠƒA
+	//ãƒªã‚½ãƒ¼ã‚¹ãƒãƒªã‚¢
 	m_GraphicsCommandList->ResourceBarrier(1,
 		&CD3DX12_RESOURCE_BARRIER::Transition(
 			m_ShadowBuffer->Resource.Get(),
@@ -841,13 +858,13 @@ void RenderManager::DrawBegin()
 
 
 
-	//ƒrƒ…[ƒ|[ƒg‚ÆƒVƒU[‹éŒ`‚Ìİ’è
+	//ãƒ“ãƒ¥ãƒ¼ãƒãƒ¼ãƒˆã¨ã‚·ã‚¶ãƒ¼çŸ©å½¢ã®è¨­å®š
 	m_GraphicsCommandList->RSSetViewports(1, &m_Viewport);
 	m_GraphicsCommandList->RSSetScissorRects(1, &m_ScissorRect);
 
 
 
-	//ƒŠƒ\[ƒXƒoƒŠƒA(P.80)
+	//ãƒªã‚½ãƒ¼ã‚¹ãƒãƒªã‚¢(P.80)
 	m_GraphicsCommandList->ResourceBarrier(1,
 		&CD3DX12_RESOURCE_BARRIER::Transition(
 			m_ColorBuffer->Resource.Get(),
@@ -873,7 +890,7 @@ void RenderManager::DrawBegin()
 			D3D12_RESOURCE_STATE_RENDER_TARGET));
 
 
-	//ƒŒƒ“ƒ_[ƒ^[ƒQƒbƒg‚Ìİ’è
+	//ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®è¨­å®š
 	D3D12_CPU_DESCRIPTOR_HANDLE renderTargets[] =
 	{
 		m_ColorBuffer->RTVHandle,
@@ -885,7 +902,7 @@ void RenderManager::DrawBegin()
 		renderTargets, false, &m_DepthBufferHandle);
 
 
-	//ƒfƒvƒXƒoƒbƒtƒ@EƒŒƒ“ƒ_[ƒ^[ƒQƒbƒg‚ÌƒNƒŠƒA
+	//ãƒ‡ãƒ—ã‚¹ãƒãƒƒãƒ•ã‚¡ãƒ»ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®ã‚¯ãƒªã‚¢
 	FLOAT clearColor[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
 	m_GraphicsCommandList->ClearRenderTargetView(m_ColorBuffer->RTVHandle, clearColor, 0, nullptr);
 	m_GraphicsCommandList->ClearRenderTargetView(m_NormalBuffer->RTVHandle, clearColor, 0, nullptr);
@@ -906,7 +923,7 @@ void RenderManager::DrawEnd()
 	HRESULT hr;
 
 
-	//Gƒoƒbƒtƒ@ƒŠƒ\[ƒXƒoƒŠƒA
+	//Gãƒãƒƒãƒ•ã‚¡ãƒªã‚½ãƒ¼ã‚¹ãƒãƒªã‚¢
 	m_GraphicsCommandList->ResourceBarrier(1,
 		&CD3DX12_RESOURCE_BARRIER::Transition(
 			m_ColorBuffer->Resource.Get(),
@@ -934,23 +951,23 @@ void RenderManager::DrawEnd()
 
 
 
-	//ƒŠƒ\[ƒXƒoƒŠƒA
+	//ãƒªã‚½ãƒ¼ã‚¹ãƒãƒªã‚¢
 	m_GraphicsCommandList->ResourceBarrier(1,
 		&CD3DX12_RESOURCE_BARRIER::Transition(
 			m_PostBuffer->Resource.Get(),
 			D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE,
 			D3D12_RESOURCE_STATE_RENDER_TARGET));
 
-	//ƒŒƒ“ƒ_[ƒ^[ƒQƒbƒg‚Ìİ’è
+	//ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®è¨­å®š
 	m_GraphicsCommandList->OMSetRenderTargets(1,
 		&m_PostBuffer->RTVHandle, TRUE, &m_DepthBufferHandle);
 
-	//ƒfƒvƒXƒoƒbƒtƒ@EƒŒƒ“ƒ_[ƒ^[ƒQƒbƒg‚ÌƒNƒŠƒA
+	//ãƒ‡ãƒ—ã‚¹ãƒãƒƒãƒ•ã‚¡ãƒ»ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®ã‚¯ãƒªã‚¢
 	FLOAT clearColor[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
 	m_GraphicsCommandList->ClearRenderTargetView(m_PostBuffer->RTVHandle, clearColor, 0, nullptr);
 	m_GraphicsCommandList->ClearDepthStencilView(m_DepthBufferHandle, D3D12_CLEAR_FLAG_DEPTH, 1.0f, 0, 0, nullptr);
 
-	//ƒfƒtƒ@[ƒhƒpƒX
+	//ãƒ‡ãƒ•ã‚¡ãƒ¼ãƒ‰ãƒ‘ã‚¹
 	{
 		SetPipelineState("Deferred");
 
@@ -975,7 +992,7 @@ void RenderManager::DrawEnd()
 		DrawScreen();
 	}
 
-	//ƒŠƒ\[ƒXƒoƒŠƒA
+	//ãƒªã‚½ãƒ¼ã‚¹ãƒãƒªã‚¢
 	m_GraphicsCommandList->ResourceBarrier(1,
 		&CD3DX12_RESOURCE_BARRIER::Transition(
 			m_PostBuffer->Resource.Get(),
@@ -984,27 +1001,27 @@ void RenderManager::DrawEnd()
 
 
 
-	//ƒŠƒ\[ƒXƒoƒŠƒA
+	//ãƒªã‚½ãƒ¼ã‚¹ãƒãƒªã‚¢
 	m_GraphicsCommandList->ResourceBarrier(1,
 		&CD3DX12_RESOURCE_BARRIER::Transition(
 			m_BloomBuffer->Resource.Get(),
 			D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE,
 			D3D12_RESOURCE_STATE_RENDER_TARGET));
 
-	//ƒŒƒ“ƒ_[ƒ^[ƒQƒbƒg‚Ìİ’è
+	//ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®è¨­å®š
 	m_GraphicsCommandList->OMSetRenderTargets(1,
 		&m_BloomBuffer->RTVHandle, TRUE, &m_DepthBufferHandle);
 
-	//ƒfƒvƒXƒoƒbƒtƒ@EƒŒƒ“ƒ_[ƒ^[ƒQƒbƒg‚ÌƒNƒŠƒA
+	//ãƒ‡ãƒ—ã‚¹ãƒãƒƒãƒ•ã‚¡ãƒ»ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®ã‚¯ãƒªã‚¢
 	//FLOAT clearColor[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
 	m_GraphicsCommandList->ClearRenderTargetView(m_BloomBuffer->RTVHandle, clearColor, 0, nullptr);
 	m_GraphicsCommandList->ClearDepthStencilView(m_DepthBufferHandle, D3D12_CLEAR_FLAG_DEPTH, 1.0f, 0, 0, nullptr);
 
-	//ƒrƒ…[ƒ|[ƒg‚ÆƒVƒU[‹éŒ`‚Ìİ’è
+	//ãƒ“ãƒ¥ãƒ¼ãƒãƒ¼ãƒˆã¨ã‚·ã‚¶ãƒ¼çŸ©å½¢ã®è¨­å®š
 	m_GraphicsCommandList->RSSetViewports(1, &m_ViewportBloom);
 	m_GraphicsCommandList->RSSetScissorRects(1, &m_ScissorRectBloom);
 
-	//ƒuƒ‹[ƒ€ƒpƒX
+	//ãƒ–ãƒ«ãƒ¼ãƒ ãƒ‘ã‚¹
 	{
 		SetPipelineState("Bloom");
 
@@ -1014,11 +1031,11 @@ void RenderManager::DrawEnd()
 		DrawScreen();
 	}
 
-	//ƒrƒ…[ƒ|[ƒg‚ÆƒVƒU[‹éŒ`‚Ìİ’è
+	//ãƒ“ãƒ¥ãƒ¼ãƒãƒ¼ãƒˆã¨ã‚·ã‚¶ãƒ¼çŸ©å½¢ã®è¨­å®š
 	m_GraphicsCommandList->RSSetViewports(1, &m_Viewport);
 	m_GraphicsCommandList->RSSetScissorRects(1, &m_ScissorRect);
 
-	//ƒŠƒ\[ƒXƒoƒŠƒA
+	//ãƒªã‚½ãƒ¼ã‚¹ãƒãƒªã‚¢
 	m_GraphicsCommandList->ResourceBarrier(1,
 		&CD3DX12_RESOURCE_BARRIER::Transition(
 			m_BloomBuffer->Resource.Get(),
@@ -1027,23 +1044,23 @@ void RenderManager::DrawEnd()
 
 
 
-	//ƒŠƒ\[ƒXƒoƒŠƒA
+	//ãƒªã‚½ãƒ¼ã‚¹ãƒãƒªã‚¢
 	m_GraphicsCommandList->ResourceBarrier(1,
 		&CD3DX12_RESOURCE_BARRIER::Transition(
 			m_RenderTarget[m_RTIndex].Get(),
 			D3D12_RESOURCE_STATE_PRESENT,
 			D3D12_RESOURCE_STATE_RENDER_TARGET));
 
-	//ƒŒƒ“ƒ_[ƒ^[ƒQƒbƒg‚Ìİ’è
+	//ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®è¨­å®š
 	m_GraphicsCommandList->OMSetRenderTargets(1,
 		&m_RenderTargetHandle[m_RTIndex], TRUE, &m_DepthBufferHandle);
 
-	//ƒfƒvƒXƒoƒbƒtƒ@EƒŒƒ“ƒ_[ƒ^[ƒQƒbƒg‚ÌƒNƒŠƒA
+	//ãƒ‡ãƒ—ã‚¹ãƒãƒƒãƒ•ã‚¡ãƒ»ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®ã‚¯ãƒªã‚¢
 	//FLOAT clearColor[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
 	m_GraphicsCommandList->ClearRenderTargetView(m_RenderTargetHandle[m_RTIndex], clearColor, 0, nullptr);
 	m_GraphicsCommandList->ClearDepthStencilView(m_DepthBufferHandle, D3D12_CLEAR_FLAG_DEPTH, 1.0f, 0, 0, nullptr);
 
-	//ƒ|ƒXƒgƒpƒX
+	//ãƒã‚¹ãƒˆãƒ‘ã‚¹
 	{
 		SetPipelineState("Post");
 
@@ -1099,7 +1116,7 @@ void RenderManager::DrawEnd()
 	}
 
 
-	//ƒŠƒ\[ƒXƒoƒŠƒA
+	//ãƒªã‚½ãƒ¼ã‚¹ãƒãƒªã‚¢
 	m_GraphicsCommandList->ResourceBarrier(1, &CD3DX12_RESOURCE_BARRIER::Transition(
 												m_RenderTarget[m_RTIndex].Get(),
 												D3D12_RESOURCE_STATE_RENDER_TARGET,
@@ -1110,7 +1127,7 @@ void RenderManager::DrawEnd()
 
 
 
-	//ƒRƒ}ƒ“ƒh”­s
+	//ã‚³ãƒãƒ³ãƒ‰ç™ºè¡Œ
 	{
 		hr = m_GraphicsCommandList->Close();
 		assert(SUCCEEDED(hr));
@@ -1128,7 +1145,7 @@ void RenderManager::DrawEnd()
 
 
 
-	//‘OƒtƒŒ[ƒ€‘Ò‚¿
+	//å‰ãƒ•ãƒ¬ãƒ¼ãƒ å¾…ã¡
 	{
 		UINT64 frame = m_Frame[m_RTIndex];
 
@@ -1161,15 +1178,15 @@ void RenderManager::DrawScreen()
 
 
 
-	//’¸“_ƒoƒbƒtƒ@İ’è
+	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡è¨­å®š
 	SetVertexBuffer(m_VertexBuffer.get());
 
 
-	//ƒgƒ|ƒƒWİ’è
+	//ãƒˆãƒãƒ­ã‚¸è¨­å®š
 	m_GraphicsCommandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP);
 
 
-	//•`‰æ
+	//æç”»
 	m_GraphicsCommandList->DrawInstanced(4, 1, 0, 0);
 
 
@@ -1268,7 +1285,7 @@ ComPtr<ID3D12PipelineState> RenderManager::CreatePipeline(const char* VertexShad
 
 
 
-	//’¸“_ƒVƒF[ƒ_[“Ç‚İ‚İ
+	//é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼èª­ã¿è¾¼ã¿
 	std::vector<char> vertexShader;
 	{
 		std::ifstream file(VertexShaderFile, std::ios_base::in | std::ios_base::binary);
@@ -1289,7 +1306,7 @@ ComPtr<ID3D12PipelineState> RenderManager::CreatePipeline(const char* VertexShad
 	}
 
 
-	//ƒsƒNƒZƒ‹ƒVƒF[ƒ_[“Ç‚İ‚İ
+	//ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼èª­ã¿è¾¼ã¿
 	std::vector<char> pixelShader;
 	{
 		std::ifstream file(PixelShaderFile, std::ios_base::in | std::ios_base::binary);
@@ -1310,7 +1327,7 @@ ComPtr<ID3D12PipelineState> RenderManager::CreatePipeline(const char* VertexShad
 	}
 
 
-	//ƒCƒ“ƒvƒbƒgƒŒƒCƒAƒEƒg
+	//ã‚¤ãƒ³ãƒ—ãƒƒãƒˆãƒ¬ã‚¤ã‚¢ã‚¦ãƒˆ
 	D3D12_INPUT_ELEMENT_DESC InputElementDesc[] =
 	{
 		{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT,		0,  0, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 },
@@ -1340,7 +1357,7 @@ ComPtr<ID3D12PipelineState> RenderManager::CreatePipeline(const char* VertexShad
 	pipelineStateDesc.pRootSignature = m_RootSignature.Get();
 
 
-	//ƒ‰ƒXƒ^ƒ‰ƒCƒUƒXƒe[ƒg
+	//ãƒ©ã‚¹ã‚¿ãƒ©ã‚¤ã‚¶ã‚¹ãƒ†ãƒ¼ãƒˆ
 	pipelineStateDesc.RasterizerState.CullMode = D3D12_CULL_MODE_BACK;
 	pipelineStateDesc.RasterizerState.FillMode = D3D12_FILL_MODE_SOLID;
 	pipelineStateDesc.RasterizerState.FrontCounterClockwise = FALSE;
@@ -1353,7 +1370,7 @@ ComPtr<ID3D12PipelineState> RenderManager::CreatePipeline(const char* VertexShad
 	pipelineStateDesc.RasterizerState.MultisampleEnable = FALSE;
 
 
-	//ƒuƒŒƒ“ƒhƒXƒe[ƒg
+	//ãƒ–ãƒ¬ãƒ³ãƒ‰ã‚¹ãƒ†ãƒ¼ãƒˆ
 	for (int i = 0; i < _countof(pipelineStateDesc.BlendState.RenderTarget); ++i)
 	{	
 		pipelineStateDesc.BlendState.RenderTarget[i].BlendEnable = TRUE;
@@ -1372,7 +1389,7 @@ ComPtr<ID3D12PipelineState> RenderManager::CreatePipeline(const char* VertexShad
 	pipelineStateDesc.BlendState.IndependentBlendEnable = FALSE;
 
 
-	//ƒfƒvƒXEƒXƒeƒ“ƒVƒ‹ƒXƒe[ƒg
+	//ãƒ‡ãƒ—ã‚¹ãƒ»ã‚¹ãƒ†ãƒ³ã‚·ãƒ«ã‚¹ãƒ†ãƒ¼ãƒˆ
 	pipelineStateDesc.DepthStencilState.DepthEnable = TRUE;
 	pipelineStateDesc.DepthStencilState.DepthFunc = D3D12_COMPARISON_FUNC_LESS_EQUAL;
 	pipelineStateDesc.DepthStencilState.DepthWriteMask = D3D12_DEPTH_WRITE_MASK_ALL;
